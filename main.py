@@ -67,6 +67,9 @@ REPLIES = {
     "general": "Happy to help. What would you like to know?",
 }
 
+def generate_reply(agent: str, message: str) -> str:
+    return REPLIES[agent]
+
 
 def route_agent(message: str) -> str:
     msg = message.lower()
@@ -79,7 +82,7 @@ def route_agent(message: str) -> str:
 
 def process_message(user_id: str, message: str, event_id: str, db: sqlite3.Connection) -> dict:
     agent = route_agent(message)
-    reply = REPLIES[agent]
+    reply = generate_reply(agent, message)
     now = datetime.utcnow().isoformat()
 
     row = db.execute("SELECT id FROM sessions WHERE user_id = ?", (user_id,)).fetchone()
